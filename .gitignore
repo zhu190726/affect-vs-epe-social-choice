@@ -1,0 +1,21 @@
+# Upstream data (do not redistribute raw CSVs; see README.md)
+repos/
+data/
+*.csv
+*.tsv
+*.mat
+*.RData
+*.rds
+*.zip
+
+# Unpublished manuscript drafts
+manuscript/
+
+# Python / R / OS artifacts
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+Thumbs.db

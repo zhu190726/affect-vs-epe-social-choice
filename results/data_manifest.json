@@ -1,0 +1,1883 @@
+{
+  "repos": {
+    "epe_2021": {
+      "slug": "jpheffne/epe",
+      "branch": "main",
+      "github_license": null,
+      "zip_bytes": 9549581,
+      "pushed_at": "2022-02-22T16:58:20Z",
+      "license_files_found": []
+    },
+    "epe_2025": {
+      "slug": "jpheffne/2025_epe_eeg",
+      "branch": "main",
+      "github_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit",
+        "node_id": "MDc6TGljZW5zZTEz"
+      },
+      "zip_bytes": 2670499,
+      "pushed_at": "2025-06-25T15:08:30Z",
+      "license_files_found": [
+        "LICENSE"
+      ]
+    }
+  },
+  "files": {
+    "epe_2021": [
+      {
+        "path": ".gitattributes",
+        "bytes": 392
+      },
+      {
+        "path": ".gitignore",
+        "bytes": 298
+      },
+      {
+        "path": ".here",
+        "bytes": 0
+      },
+      {
+        "path": "README.md",
+        "bytes": 2325
+      },
+      {
+        "path": "analysis/epe_ms_analyses.Rmd",
+        "bytes": 52499
+      },
+      {
+        "path": "analysis/epe_ms_analyses.html",
+        "bytes": 3598119
+      },
+      {
+        "path": "analysis/epe_supp_analyses.Rmd",
+        "bytes": 145327
+      },
+      {
+        "path": "data/study1_ug/study1_ec.csv",
+        "bytes": 884192
+      },
+      {
+        "path": "data/study1_ug/study1_ug.csv",
+        "bytes": 2659322
+      },
+      {
+        "path": "data/study1_ug/oscar/model_comparison/study1_ec.csv",
+        "bytes": 884192
+      },
+      {
+        "path": "data/study1_ug/oscar/model_comparison/study1_m1a.csv",
+        "bytes": 25673
+      },
+      {
+        "path": "data/study1_ug/oscar/model_comparison/study1_m1b.csv",
+        "bytes": 33442
+      },
+      {
+        "path": "data/study1_ug/oscar/model_comparison/study1_m1c.csv",
+        "bytes": 40597
+      },
+      {
+        "path": "data/study1_ug/oscar/model_comparison/study1_m2a.csv",
+        "bytes": 33782
+      },
+      {
+        "path": "data/study1_ug/oscar/model_comparison/study1_m2b.csv",
+        "bytes": 41429
+      },
+      {
+        "path": "data/study1_ug/oscar/model_comparison/study1_m2c.csv",
+        "bytes": 48862
+      },
+      {
+        "path": "data/study1_ug/oscar/model_identify/study1_m1a_sim_identify.csv",
+        "bytes": 49910
+      },
+      {
+        "path": "data/study1_ug/oscar/model_identify/study1_m1b_sim_identify.csv",
+        "bytes": 49017
+      },
+      {
+        "path": "data/study1_ug/oscar/model_identify/study1_m1c_sim_identify.csv",
+        "bytes": 49065
+      },
+      {
+        "path": "data/study1_ug/oscar/model_identify/study1_m2a_sim_identify.csv",
+        "bytes": 49961
+      },
+      {
+        "path": "data/study1_ug/oscar/model_identify/study1_m2b_sim_identify.csv",
+        "bytes": 49171
+      },
+      {
+        "path": "data/study1_ug/oscar/model_identify/study1_m2c_sim_identify.csv",
+        "bytes": 48971
+      },
+      {
+        "path": "data/study1_ug/oscar/param_recovery/study1_m1b_param_prior.csv",
+        "bytes": 34867
+      },
+      {
+        "path": "data/study1_ug/oscar/param_recovery/study1_m1b_prior.csv",
+        "bytes": 33365
+      },
+      {
+        "path": "data/study2_rep/study2_ec.csv",
+        "bytes": 135730
+      },
+      {
+        "path": "data/study2_rep/study2_ug_reward_emotion.csv",
+        "bytes": 376470
+      },
+      {
+        "path": "data/study2_rep/study2_ug_reward_only.csv",
+        "bytes": 272627
+      },
+      {
+        "path": "data/study3_jg/study3_ec_static.csv",
+        "bytes": 90121
+      },
+      {
+        "path": "data/study3_jg/study3_jg_all_static.csv",
+        "bytes": 2357433
+      },
+      {
+        "path": "data/study3_jg/oscar/model_comparison/study3_ec.csv",
+        "bytes": 90121
+      },
+      {
+        "path": "data/study3_jg/oscar/model_comparison/study3_m1a.csv",
+        "bytes": 4714
+      },
+      {
+        "path": "data/study3_jg/oscar/model_comparison/study3_m1b.csv",
+        "bytes": 6070
+      },
+      {
+        "path": "data/study3_jg/oscar/model_comparison/study3_m1c.csv",
+        "bytes": 7439
+      },
+      {
+        "path": "data/study3_jg/oscar/model_comparison/study3_m2a.csv",
+        "bytes": 6194
+      },
+      {
+        "path": "data/study3_jg/oscar/model_comparison/study3_m2b.csv",
+        "bytes": 7527
+      },
+      {
+        "path": "data/study3_jg/oscar/model_comparison/study3_m2c.csv",
+        "bytes": 8993
+      },
+      {
+        "path": "data/study3_jg/oscar/model_identify/study3_m1a_sim_identify.csv",
+        "bytes": 9231
+      },
+      {
+        "path": "data/study3_jg/oscar/model_identify/study3_m1b_sim_identify.csv",
+        "bytes": 8288
+      },
+      {
+        "path": "data/study3_jg/oscar/model_identify/study3_m1c_sim_identify.csv",
+        "bytes": 8315
+      },
+      {
+        "path": "data/study3_jg/oscar/model_identify/study3_m2a_sim_identify.csv",
+        "bytes": 9240
+      },
+      {
+        "path": "data/study3_jg/oscar/model_identify/study3_m2b_sim_identify.csv",
+        "bytes": 8556
+      },
+      {
+        "path": "data/study3_jg/oscar/model_identify/study3_m2c_sim_identify.csv",
+        "bytes": 8685
+      },
+      {
+        "path": "data/study3_jg/oscar/param_recovery/study3_m1b_param_prior.csv",
+        "bytes": 6498
+      },
+      {
+        "path": "data/study3_jg/oscar/param_recovery/study3_m1b_prior.csv",
+        "bytes": 6242
+      },
+      {
+        "path": "data/study4_mdd/study4_ec.csv",
+        "bytes": 1953455
+      },
+      {
+        "path": "data/study4_mdd/study4_ug.csv",
+        "bytes": 4219395
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_comparison/study4_ec.csv",
+        "bytes": 1953455
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_comparison/study4_m1a.csv",
+        "bytes": 14016
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_comparison/study4_m1b.csv",
+        "bytes": 18121
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_comparison/study4_m1c.csv",
+        "bytes": 21981
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_comparison/study4_m2a.csv",
+        "bytes": 18416
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_comparison/study4_m2b.csv",
+        "bytes": 22509
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_comparison/study4_m2c.csv",
+        "bytes": 26434
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_identify/study4_m1a_sim_identify.csv",
+        "bytes": 26962
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_identify/study4_m1b_sim_identify.csv",
+        "bytes": 26164
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_identify/study4_m1c_sim_identify.csv",
+        "bytes": 26340
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_identify/study4_m2a_sim_identify.csv",
+        "bytes": 26934
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_identify/study4_m2b_sim_identify.csv",
+        "bytes": 26421
+      },
+      {
+        "path": "data/study4_mdd/oscar/model_identify/study4_m2c_sim_identify.csv",
+        "bytes": 26089
+      },
+      {
+        "path": "data/study4_mdd/oscar/param_recovery/study4_m1c_param_prior.csv",
+        "bytes": 23114
+      },
+      {
+        "path": "data/study4_mdd/oscar/param_recovery/study4_m1c_prior.csv",
+        "bytes": 22275
+      },
+      {
+        "path": "graphs/supplement/experiment1/figS1.pdf",
+        "bytes": 827352
+      },
+      {
+        "path": "graphs/supplement/experiment1/figS1.png",
+        "bytes": 1126113
+      },
+      {
+        "path": "graphs/supplement/experiment1/figS2.pdf",
+        "bytes": 11511
+      },
+      {
+        "path": "graphs/supplement/experiment1/figS2.png",
+        "bytes": 136484
+      },
+      {
+        "path": "graphs/supplement/experiment1/figS3.pdf",
+        "bytes": 13915
+      },
+      {
+        "path": "graphs/supplement/experiment1/figS3.png",
+        "bytes": 151653
+      },
+      {
+        "path": "graphs/supplement/experiment1/figS4.pdf",
+        "bytes": 131439
+      },
+      {
+        "path": "graphs/supplement/experiment1/figS4.png",
+        "bytes": 368009
+      },
+      {
+        "path": "graphs/supplement/experiment1/figS5.pdf",
+        "bytes": 25666
+      },
+      {
+        "path": "graphs/supplement/experiment1/figS6.pdf",
+        "bytes": 6431
+      },
+      {
+        "path": "graphs/supplement/experiment1/tableS1.html",
+        "bytes": 3731
+      },
+      {
+        "path": "graphs/supplement/experiment1/tableS2.html",
+        "bytes": 5777
+      },
+      {
+        "path": "graphs/supplement/experiment1/tableS3.html",
+        "bytes": 2178
+      },
+      {
+        "path": "graphs/supplement/experiment1/tableS4.html",
+        "bytes": 5784
+      },
+      {
+        "path": "graphs/supplement/experiment1/tableS5.html",
+        "bytes": 5267
+      },
+      {
+        "path": "graphs/supplement/experiment1/tableS6.html",
+        "bytes": 3768
+      },
+      {
+        "path": "graphs/supplement/experiment1/tableS7.html",
+        "bytes": 7309
+      },
+      {
+        "path": "graphs/supplement/experiment2/figS7.pdf",
+        "bytes": 6509
+      },
+      {
+        "path": "graphs/supplement/experiment2/tableS10.html",
+        "bytes": 3719
+      },
+      {
+        "path": "graphs/supplement/experiment2/tableS11.html",
+        "bytes": 3690
+      },
+      {
+        "path": "graphs/supplement/experiment2/tableS9.html",
+        "bytes": 3662
+      },
+      {
+        "path": "graphs/supplement/experiment3/figS10.pdf",
+        "bytes": 6382
+      },
+      {
+        "path": "graphs/supplement/experiment3/figS11a.pdf",
+        "bytes": 6682
+      },
+      {
+        "path": "graphs/supplement/experiment3/figS11b.pdf",
+        "bytes": 7754
+      },
+      {
+        "path": "graphs/supplement/experiment3/figS12.pdf",
+        "bytes": 283373
+      },
+      {
+        "path": "graphs/supplement/experiment3/figS12_legend.pdf",
+        "bytes": 54497
+      },
+      {
+        "path": "graphs/supplement/experiment3/figS8.pdf",
+        "bytes": 30909
+      },
+      {
+        "path": "graphs/supplement/experiment3/figS8.png",
+        "bytes": 128388
+      },
+      {
+        "path": "graphs/supplement/experiment3/figS9.pdf",
+        "bytes": 19704
+      },
+      {
+        "path": "graphs/supplement/experiment3/tableS12.html",
+        "bytes": 3703
+      },
+      {
+        "path": "graphs/supplement/experiment3/tableS13.html",
+        "bytes": 3726
+      },
+      {
+        "path": "graphs/supplement/experiment3/tableS14.html",
+        "bytes": 7290
+      },
+      {
+        "path": "graphs/supplement/experiment4/figS13.pdf",
+        "bytes": 28196
+      },
+      {
+        "path": "graphs/supplement/experiment4/figS14.pdf",
+        "bytes": 11678
+      },
+      {
+        "path": "graphs/supplement/experiment4/figS15.pdf",
+        "bytes": 14401
+      },
+      {
+        "path": "graphs/supplement/experiment4/figS16.pdf",
+        "bytes": 76595
+      },
+      {
+        "path": "graphs/supplement/experiment4/figS16.png",
+        "bytes": 264539
+      },
+      {
+        "path": "graphs/supplement/experiment4/figS17.pdf",
+        "bytes": 57053
+      },
+      {
+        "path": "graphs/supplement/experiment4/figS18.pdf",
+        "bytes": 6418
+      },
+      {
+        "path": "graphs/supplement/experiment4/tableS17.html",
+        "bytes": 5773
+      },
+      {
+        "path": "graphs/supplement/experiment4/tableS18.html",
+        "bytes": 5758
+      },
+      {
+        "path": "graphs/supplement/experiment4/tableS19.html",
+        "bytes": 3691
+      },
+      {
+        "path": "graphs/supplement/experiment4/tableS20.html",
+        "bytes": 3691
+      },
+      {
+        "path": "graphs/supplement/experiment4/tableS21.html",
+        "bytes": 5776
+      },
+      {
+        "path": "graphs/supplement/experiment4/tableS22.html",
+        "bytes": 7324
+      }
+    ],
+    "epe_2025": [
+      {
+        "path": ".gitattributes",
+        "bytes": 66
+      },
+      {
+        "path": ".gitignore",
+        "bytes": 50
+      },
+      {
+        "path": "2025_epe_eeg.Rproj",
+        "bytes": 205
+      },
+      {
+        "path": "LICENSE",
+        "bytes": 1069
+      },
+      {
+        "path": "README.md",
+        "bytes": 2078
+      },
+      {
+        "path": "analysis/eeg_epe_ms.Rmd",
+        "bytes": 49229
+      },
+      {
+        "path": "data/clean/BEH_ug.csv",
+        "bytes": 4953755
+      },
+      {
+        "path": "data/clean/df_FRN_N2_offer.csv",
+        "bytes": 245958
+      },
+      {
+        "path": "data/clean/df_P2_base.csv",
+        "bytes": 248177
+      },
+      {
+        "path": "data/clean/df_P2_offer.csv",
+        "bytes": 243900
+      },
+      {
+        "path": "data/clean/df_P3a_base.csv",
+        "bytes": 248179
+      },
+      {
+        "path": "data/clean/df_P3a_offer.csv",
+        "bytes": 245509
+      },
+      {
+        "path": "data/clean/df_P3b_base.csv",
+        "bytes": 246693
+      },
+      {
+        "path": "data/clean/df_P3b_offer.csv",
+        "bytes": 243104
+      },
+      {
+        "path": "graphs/fig2a_plot.pdf",
+        "bytes": 29264
+      },
+      {
+        "path": "graphs/fig2b_plot.pdf",
+        "bytes": 30596
+      },
+      {
+        "path": "graphs/fig3a_plot.pdf",
+        "bytes": 5678
+      },
+      {
+        "path": "graphs/fig4a_plot.pdf",
+        "bytes": 9342
+      },
+      {
+        "path": "graphs/fig4b_plot.pdf",
+        "bytes": 9381
+      },
+      {
+        "path": "graphs/fig4c_plot.pdf",
+        "bytes": 9378
+      },
+      {
+        "path": "graphs/fig4d_plot.pdf",
+        "bytes": 9372
+      },
+      {
+        "path": "graphs/fig4e_plot.pdf",
+        "bytes": 9409
+      },
+      {
+        "path": "graphs/fig4f_plot.pdf",
+        "bytes": 9277
+      },
+      {
+        "path": "graphs/tables/fig2a_model2.html",
+        "bytes": 5767
+      },
+      {
+        "path": "graphs/tables/fig2b_model.html",
+        "bytes": 6663
+      }
+    ]
+  },
+  "csvs": {
+    "epe_2021/data/study1_ug/study1_ec.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/study1_ec.csv",
+      "bytes": 884192,
+      "sha256": "cb31cf7c87905624f74583b804a0a154276e95fd6293ff7552c6c73dacb16a05",
+      "rows": 7960,
+      "cols": [
+        "sub",
+        "role",
+        "trial",
+        "emotion",
+        "X1",
+        "Y1",
+        "RT",
+        "erqCogReapp",
+        "erqExpSupp",
+        "erqTotal",
+        "tasDesFeel",
+        "tasIdeFeel",
+        "tasExtThink",
+        "tasTotal",
+        "tasLabel",
+        "age",
+        "gender",
+        "study"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/study1_ug.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/study1_ug.csv",
+      "bytes": 2659322,
+      "sha256": "5aebf979021a6bf0d071e5ea86ec159b684425ba0225cdc474caa21f736af04a",
+      "rows": 7960,
+      "cols": [
+        "sub",
+        "role",
+        "trial",
+        "unfairness",
+        "RP",
+        "RP_RT",
+        "EP_X1",
+        "EP_Y1",
+        "EP_RT",
+        "feedback_X1",
+        "feedback_Y1",
+        "feedback_RT",
+        "choice",
+        "choice_RT",
+        "partnerName",
+        "reward",
+        "RPE",
+        "EPE_X1",
+        "EPE_Y1",
+        "RP_scale",
+        "EP_X1_scale",
+        "EP_Y1_scale",
+        "feedback_X1_scale",
+        "feedback_Y1_scale",
+        "reward_scale",
+        "unfairness_norm",
+        "EPE_X1_scale",
+        "EPE_Y1_scale",
+        "RPE_scale",
+        "erqCogReapp",
+        "erqExpSupp",
+        "erqTotal",
+        "tasDesFeel",
+        "tasIdeFeel",
+        "tasExtThink",
+        "tasTotal",
+        "tasLabel",
+        "age",
+        "gender",
+        "study"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_comparison/study1_ec.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_comparison/study1_ec.csv",
+      "bytes": 884192,
+      "sha256": "cb31cf7c87905624f74583b804a0a154276e95fd6293ff7552c6c73dacb16a05",
+      "rows": 7960,
+      "cols": [
+        "sub",
+        "role",
+        "trial",
+        "emotion",
+        "X1",
+        "Y1",
+        "RT",
+        "erqCogReapp",
+        "erqExpSupp",
+        "erqTotal",
+        "tasDesFeel",
+        "tasIdeFeel",
+        "tasExtThink",
+        "tasTotal",
+        "tasLabel",
+        "age",
+        "gender",
+        "study"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_comparison/study1_m1a.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_comparison/study1_m1a.csv",
+      "bytes": 25673,
+      "sha256": "6463ea476b5f32cb663ee1d6e53252ee2f519cba28656b8ec1e1352d9e525c09",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_comparison/study1_m1b.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_comparison/study1_m1b.csv",
+      "bytes": 33442,
+      "sha256": "c20a8424474e908b716f1a2e80d4554acd7c0e663c566d3dac8df94fcff03a31",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_comparison/study1_m1c.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_comparison/study1_m1c.csv",
+      "bytes": 40597,
+      "sha256": "bce30bb44e79fc709ce680f89f6b571abedb5b536b51c42b159ecd0e7d6a26c1",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "w3",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_comparison/study1_m2a.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_comparison/study1_m2a.csv",
+      "bytes": 33782,
+      "sha256": "62218a5eb66ea93e9c26a50e16a4519c22f187cdf39f19e00da36d9fa02cc7fe",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "pt_beta",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_comparison/study1_m2b.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_comparison/study1_m2b.csv",
+      "bytes": 41429,
+      "sha256": "eca337d82f14b91e59a3d1c020ffc4df701ac25665d84f800ac1fc6c02041f8e",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "pt_beta",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_comparison/study1_m2c.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_comparison/study1_m2c.csv",
+      "bytes": 48862,
+      "sha256": "78c994a8c92ab1752ea822ee14bbc0762646ba7bc65262e87425d514e9493384",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "w3",
+        "pt_beta",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_identify/study1_m1a_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_identify/study1_m1a_sim_identify.csv",
+      "bytes": 49910,
+      "sha256": "12422b2b7578988bc92e15b28e367585f35df7d0e815cfa043049071e3d02cf5",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_identify/study1_m1b_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_identify/study1_m1b_sim_identify.csv",
+      "bytes": 49017,
+      "sha256": "8af7540121d52a5af66d056e1d30f63ef41d3b403845257e719660bfe9ed3bee",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_identify/study1_m1c_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_identify/study1_m1c_sim_identify.csv",
+      "bytes": 49065,
+      "sha256": "39a3e4d0a586c479479304c854c9d54fc30dceed6d40624a635c5f61e2f6ac29",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_identify/study1_m2a_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_identify/study1_m2a_sim_identify.csv",
+      "bytes": 49961,
+      "sha256": "5e271239e619401c4a6f6be05290fd1c4ccce72597e9e5012d4b1080eb0e5838",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_identify/study1_m2b_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_identify/study1_m2b_sim_identify.csv",
+      "bytes": 49171,
+      "sha256": "6381eae87d9e82da4074bc1a7c4875574f39b24dfbd4588c724b3f81aa53bc83",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/model_identify/study1_m2c_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/model_identify/study1_m2c_sim_identify.csv",
+      "bytes": 48971,
+      "sha256": "11f737b61c91a051f7dcf1c421604cb65e76366b27902fb979cf36379333a126",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/param_recovery/study1_m1b_param_prior.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/param_recovery/study1_m1b_param_prior.csv",
+      "bytes": 34867,
+      "sha256": "d75559ab6281a3f5a4cc4bc9e45cc4cd8226479fd33be4e7c6240d1ca5b61210",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study1_ug/oscar/param_recovery/study1_m1b_prior.csv": {
+      "repo": "epe_2021",
+      "path": "data/study1_ug/oscar/param_recovery/study1_m1b_prior.csv",
+      "bytes": 33365,
+      "sha256": "702c1430d062dc024ce7c799fa94c430148fdf57569a1dd82d80a187ae30cbf9",
+      "rows": 398,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 398
+    },
+    "epe_2021/data/study2_rep/study2_ec.csv": {
+      "repo": "epe_2021",
+      "path": "data/study2_rep/study2_ec.csv",
+      "bytes": 135730,
+      "sha256": "c02b92cfe6343626278a138af5b0cc17cd00bf646defa0f5d60cbcadd7b0823f",
+      "rows": 4880,
+      "cols": [
+        "sub",
+        "trial",
+        "emotion",
+        "valence",
+        "arousal",
+        "rt"
+      ],
+      "sub_col": "sub",
+      "n_subs": 244
+    },
+    "epe_2021/data/study2_rep/study2_ug_reward_emotion.csv": {
+      "repo": "epe_2021",
+      "path": "data/study2_rep/study2_ug_reward_emotion.csv",
+      "bytes": 376470,
+      "sha256": "52a66e9e091a43e82f181841f37822e293f57b2e6ebde3a7f2ecc11150079ed8",
+      "rows": 4880,
+      "cols": [
+        "sub",
+        "trial",
+        "block",
+        "offer",
+        "partner_name",
+        "partner_id",
+        "choice",
+        "choice_RT",
+        "EP_RT",
+        "EP_X1",
+        "EP_Y1",
+        "feedback_RT",
+        "feedback_X1",
+        "feedback_Y1",
+        "RP",
+        "RP_RT",
+        "condition"
+      ],
+      "sub_col": "sub",
+      "n_subs": 244
+    },
+    "epe_2021/data/study2_rep/study2_ug_reward_only.csv": {
+      "repo": "epe_2021",
+      "path": "data/study2_rep/study2_ug_reward_only.csv",
+      "bytes": 272627,
+      "sha256": "1b553fb80b5641b3457413f446dcb9094e9d14db3e10fec29a1034fc37cd2cd8",
+      "rows": 4880,
+      "cols": [
+        "sub",
+        "trial",
+        "block",
+        "offer",
+        "partner_name",
+        "partner_id",
+        "choice",
+        "choice_RT",
+        "f_r_page_submit",
+        "RP",
+        "RP_RT",
+        "condition"
+      ],
+      "sub_col": "sub",
+      "n_subs": 244
+    },
+    "epe_2021/data/study3_jg/study3_ec_static.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/study3_ec_static.csv",
+      "bytes": 90121,
+      "sha256": "101acf8ad2abed73ddc815a882af40dd50b0ee9681cd56e94c1cb87440ed94e7",
+      "rows": 1482,
+      "cols": [
+        "Unnamed: 0",
+        "word",
+        "sub",
+        "end_X",
+        "end_Y",
+        "respondTime",
+        "responseFlag"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/study3_jg_all_static.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/study3_jg_all_static.csv",
+      "bytes": 2357433,
+      "sha256": "5a62e53319d197fb92136a8d6df47f97a93f474e113c1af132620cf2910463c5",
+      "rows": 3982,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "trial",
+        "unfair",
+        "moneyA",
+        "moneyB",
+        "optionLeft",
+        "optionRight",
+        "partner",
+        "rp",
+        "choice",
+        "rt",
+        "rprt",
+        "EmoPredict_X",
+        "EmoPredict_Y",
+        "EmoPredict_RT",
+        "EmoPredict_Flag",
+        "EmoFeedback_X",
+        "EmoFeedback_Y",
+        "EmoFeedback_RT",
+        "EmoFeedback_Flag",
+        "EmoFinal_X",
+        "EmoFinal_Y",
+        "EmoFinal_RT",
+        "EmoFinal_Flag",
+        "EPE_X",
+        "EPE_Y",
+        "EmoRegu_X",
+        "EmoRegu_Y",
+        "EmoTotalChange_X",
+        "EmoTotalChange_Y",
+        "RPE",
+        "moneyA_N",
+        "rp_N",
+        "RPE_N",
+        "EmoPredict_X_N",
+        "EmoPredict_Y_N",
+        "EmoFeedback_X_N",
+        "EmoFeedback_Y_N",
+        "EmoFinal_X_N",
+        "EmoFinal_Y_N",
+        "EPE_X_N",
+        "EPE_Y_N",
+        "EmoRegu_X_N",
+        "EmoRegu_Y_N",
+        "EmoTotalChange_X_N",
+        "EmoTotalChange_Y_N",
+        "optionType"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_comparison/study3_ec.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_comparison/study3_ec.csv",
+      "bytes": 90121,
+      "sha256": "101acf8ad2abed73ddc815a882af40dd50b0ee9681cd56e94c1cb87440ed94e7",
+      "rows": 1482,
+      "cols": [
+        "Unnamed: 0",
+        "word",
+        "sub",
+        "end_X",
+        "end_Y",
+        "respondTime",
+        "responseFlag"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_comparison/study3_m1a.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_comparison/study3_m1a.csv",
+      "bytes": 4714,
+      "sha256": "f6478ce0c5fd8e5bc474a74d1d8f7b677b349180ceb518249e2f33c76dff64ef",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_comparison/study3_m1b.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_comparison/study3_m1b.csv",
+      "bytes": 6070,
+      "sha256": "3800e490ce9d28fa3899d550165e54823ef3a833efe2a5f3fec22880d137cdf8",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_comparison/study3_m1c.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_comparison/study3_m1c.csv",
+      "bytes": 7439,
+      "sha256": "8bb3f953473823a019175aa7502c081f105110b0ae5124282c0f5bf67b80021e",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "w3",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_comparison/study3_m2a.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_comparison/study3_m2a.csv",
+      "bytes": 6194,
+      "sha256": "57a48ac7765de2ba9fed4bb5e0657e7664c269c25501403908bafad47b1d526e",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "pt_beta",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_comparison/study3_m2b.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_comparison/study3_m2b.csv",
+      "bytes": 7527,
+      "sha256": "518c3020643f460310e59b77139734cc8972ab72288a94cf014c6f7ded1df3eb",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "pt_beta",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_comparison/study3_m2c.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_comparison/study3_m2c.csv",
+      "bytes": 8993,
+      "sha256": "edcae2c9f81a1ecd64db03ccf459c475a5f2550600ba5a1a1dde8ba82be03dda",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "w3",
+        "pt_beta",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_identify/study3_m1a_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_identify/study3_m1a_sim_identify.csv",
+      "bytes": 9231,
+      "sha256": "79e85a66edac3832ca0aa9c31203797cc8d11bd0ba60d9a969be4342c741c6ab",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_identify/study3_m1b_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_identify/study3_m1b_sim_identify.csv",
+      "bytes": 8288,
+      "sha256": "515e6752715a5c6010f62fad09b474c0d7a9c1fecffb26714ec1ad057d6d6998",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_identify/study3_m1c_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_identify/study3_m1c_sim_identify.csv",
+      "bytes": 8315,
+      "sha256": "99cc0c064031eb1c5c006b7756c56be588929c0e375096921ca9bea052cc314d",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_identify/study3_m2a_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_identify/study3_m2a_sim_identify.csv",
+      "bytes": 9240,
+      "sha256": "5bf1d3e2152b482fb8363aa632a612d58c503928e6d5d3c6599952afbb53db95",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_identify/study3_m2b_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_identify/study3_m2b_sim_identify.csv",
+      "bytes": 8556,
+      "sha256": "a3870bfbb3569482a48dda4fb1d78f6295092f5d126f06815cda197a263aff49",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/model_identify/study3_m2c_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/model_identify/study3_m2c_sim_identify.csv",
+      "bytes": 8685,
+      "sha256": "2466ef9fec1f6a3820fa232ed2cfff8e1979efac591f4da9602873b3c23dea91",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/param_recovery/study3_m1b_param_prior.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/param_recovery/study3_m1b_param_prior.csv",
+      "bytes": 6498,
+      "sha256": "e2b2c5dee35d7fa227ecb0ff3fe11269431315e5998743c42a410cbf3e3617a5",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study3_jg/oscar/param_recovery/study3_m1b_prior.csv": {
+      "repo": "epe_2021",
+      "path": "data/study3_jg/oscar/param_recovery/study3_m1b_prior.csv",
+      "bytes": 6242,
+      "sha256": "90ebf450421a57b3480b9b12533e02683ce17ea2da78148645e857df4c8d17da",
+      "rows": 75,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 75
+    },
+    "epe_2021/data/study4_mdd/study4_ec.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/study4_ec.csv",
+      "bytes": 1953455,
+      "sha256": "718731d9ccb416928236c6be3a5738ce84fff4badea228e58eb93186e57ef60b",
+      "rows": 10160,
+      "cols": [
+        "sub",
+        "trial",
+        "emotion",
+        "X1",
+        "Y1",
+        "RT",
+        "cesScore",
+        "cesDepress",
+        "tepsAnt",
+        "tepsCon",
+        "tepsTotal",
+        "basDrive",
+        "basFunSeek",
+        "basRewardResp",
+        "bis",
+        "shapsTotal",
+        "aesCog",
+        "aesBeh",
+        "aesEmo",
+        "aesOth",
+        "aesTotal",
+        "tasDesFeel",
+        "tasIdeFeel",
+        "tasExtThink",
+        "tasTotal",
+        "tasLabel",
+        "age",
+        "gender",
+        "study"
+      ],
+      "sub_col": "sub",
+      "n_subs": 508
+    },
+    "epe_2021/data/study4_mdd/study4_ug.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/study4_ug.csv",
+      "bytes": 4219395,
+      "sha256": "cf99361baf7cfb5165fa49be902d64352baad6ebf85bc060e20e93268c1b716c",
+      "rows": 10160,
+      "cols": [
+        "sub",
+        "trial",
+        "unfairness",
+        "RP",
+        "RP_RT",
+        "EP_X1",
+        "EP_Y1",
+        "EP_RT",
+        "feedback_X1",
+        "feedback_Y1",
+        "feedback_RT",
+        "choice",
+        "choice_RT",
+        "partnerName",
+        "reward",
+        "RPE",
+        "EPE_X1",
+        "EPE_Y1",
+        "RP_scale",
+        "EP_X1_scale",
+        "EP_Y1_scale",
+        "feedback_X1_scale",
+        "feedback_Y1_scale",
+        "reward_scale",
+        "unfairness_norm",
+        "EPE_X1_scale",
+        "EPE_Y1_scale",
+        "RPE_scale",
+        "cesScore",
+        "cesDepress",
+        "tepsAnt",
+        "tepsCon",
+        "tepsTotal",
+        "basDrive",
+        "basFunSeek",
+        "basRewardResp",
+        "bis",
+        "shapsTotal",
+        "aesCog",
+        "aesBeh",
+        "aesEmo",
+        "aesOth",
+        "aesTotal",
+        "tasDesFeel",
+        "tasIdeFeel",
+        "tasExtThink",
+        "tasTotal",
+        "tasLabel",
+        "age",
+        "gender",
+        "study"
+      ],
+      "sub_col": "sub",
+      "n_subs": 508
+    },
+    "epe_2021/data/study4_mdd/oscar/model_comparison/study4_ec.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_comparison/study4_ec.csv",
+      "bytes": 1953455,
+      "sha256": "718731d9ccb416928236c6be3a5738ce84fff4badea228e58eb93186e57ef60b",
+      "rows": 10160,
+      "cols": [
+        "sub",
+        "trial",
+        "emotion",
+        "X1",
+        "Y1",
+        "RT",
+        "cesScore",
+        "cesDepress",
+        "tepsAnt",
+        "tepsCon",
+        "tepsTotal",
+        "basDrive",
+        "basFunSeek",
+        "basRewardResp",
+        "bis",
+        "shapsTotal",
+        "aesCog",
+        "aesBeh",
+        "aesEmo",
+        "aesOth",
+        "aesTotal",
+        "tasDesFeel",
+        "tasIdeFeel",
+        "tasExtThink",
+        "tasTotal",
+        "tasLabel",
+        "age",
+        "gender",
+        "study"
+      ],
+      "sub_col": "sub",
+      "n_subs": 508
+    },
+    "epe_2021/data/study4_mdd/oscar/model_comparison/study4_m1a.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_comparison/study4_m1a.csv",
+      "bytes": 14016,
+      "sha256": "19a9faa7ade58ebcec9ccf56a8aaae31026bf709d673d2492d012b80c7207476",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/model_comparison/study4_m1b.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_comparison/study4_m1b.csv",
+      "bytes": 18121,
+      "sha256": "5ff8b9473dd10c3656dde738b4ae12b0ac334930ab6abb1dd8fa242e08aaa929",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/model_comparison/study4_m1c.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_comparison/study4_m1c.csv",
+      "bytes": 21981,
+      "sha256": "3a709bbfbdf86ddf0eabae3cb7a0dc02a74899bb75010319132a2eb45fc9a172",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "w3",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/model_comparison/study4_m2a.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_comparison/study4_m2a.csv",
+      "bytes": 18416,
+      "sha256": "8dae142e4714b9a64db22d920bfd89adcddf299372b01072a6b8c4832ccd6a7d",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "pt_beta",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/model_comparison/study4_m2b.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_comparison/study4_m2b.csv",
+      "bytes": 22509,
+      "sha256": "f4ac73fa3f7a9e7f25297ade221c0c3a598933d0c1a4106309c4784790ca82b8",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "pt_beta",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/model_comparison/study4_m2c.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_comparison/study4_m2c.csv",
+      "bytes": 26434,
+      "sha256": "7a6e509dbfeccb77168bf57b30aaeb6e0b9b2da14f6d99938e920f55dbfa6423",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "w3",
+        "pt_beta",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/model_identify/study4_m1a_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_identify/study4_m1a_sim_identify.csv",
+      "bytes": 26962,
+      "sha256": "a28018c7e3135fef0954e6ddb6d4724c73374da58581adbfb4c2e6f5fa43ddb2",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/model_identify/study4_m1b_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_identify/study4_m1b_sim_identify.csv",
+      "bytes": 26164,
+      "sha256": "b4c55a1206b52eacb6795ab6de43e0946a5806e42a03062a636800cc1a6e8539",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/model_identify/study4_m1c_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_identify/study4_m1c_sim_identify.csv",
+      "bytes": 26340,
+      "sha256": "e8e0c02438c698da138d03563402c4155e3901ef7c1daeb6b116496d6bfdb310",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/model_identify/study4_m2a_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_identify/study4_m2a_sim_identify.csv",
+      "bytes": 26934,
+      "sha256": "93a8347f2f4b4a8ec1d6779ee8c8b2d476c551ba645011722db244eac4624445",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/model_identify/study4_m2b_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_identify/study4_m2b_sim_identify.csv",
+      "bytes": 26421,
+      "sha256": "32a166ac92edee290f85ba6925b9f1b8cf484c3bd6e5a6745dc78a4efbb72280",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/model_identify/study4_m2c_sim_identify.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/model_identify/study4_m2c_sim_identify.csv",
+      "bytes": 26089,
+      "sha256": "ae9fa207d767fa982744e058da48fe02cea6f2e6f8d17c67394a749aba4cd7a8",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "m1a_ll",
+        "m1b_ll",
+        "m1c_ll",
+        "m2a_ll",
+        "m2b_ll",
+        "m2c_ll"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/param_recovery/study4_m1c_param_prior.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/param_recovery/study4_m1c_param_prior.csv",
+      "bytes": 23114,
+      "sha256": "cb8c343574fc010ef78756400f4534b526724a764e5a11f6caa740394b872a73",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "w3",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2021/data/study4_mdd/oscar/param_recovery/study4_m1c_prior.csv": {
+      "repo": "epe_2021",
+      "path": "data/study4_mdd/oscar/param_recovery/study4_m1c_prior.csv",
+      "bytes": 22275,
+      "sha256": "726d3eddc51f1449cb2d61d322c8cda258c26dfd2d90a8c543d4026d21de1beb",
+      "rows": 217,
+      "cols": [
+        "Unnamed: 0",
+        "sub",
+        "beta",
+        "w1",
+        "w2",
+        "w3",
+        "log_lik"
+      ],
+      "sub_col": "sub",
+      "n_subs": 217
+    },
+    "epe_2025/data/clean/BEH_ug.csv": {
+      "repo": "epe_2025",
+      "path": "data/clean/BEH_ug.csv",
+      "bytes": 4953755,
+      "sha256": "7de05b2018db423ecf4af3a24f978dd3925108695b2ed4328e389b851acb1bd0",
+      "rows": 7380,
+      "cols": [
+        "sub",
+        "trialLocal",
+        "partnerType",
+        "rp_first",
+        "partnerID",
+        "offer",
+        "trialGlobal",
+        "name",
+        "texture",
+        "xSize",
+        "ySize",
+        "block",
+        "rp",
+        "rpRT",
+        "choice",
+        "choiceRT",
+        "epX",
+        "epY",
+        "epRT",
+        "epResponded",
+        "expX",
+        "expY",
+        "expRT",
+        "expResponded",
+        "exp_valence",
+        "exp_arousal",
+        "ep_valence",
+        "ep_arousal",
+        "epe_valence",
+        "epe_arousal",
+        "rpe",
+        "choice_num",
+        "exp_valence_s",
+        "exp_valence_sc",
+        "exp_arousal_s",
+        "exp_arousal_sc",
+        "offer_s",
+        "offer_sc",
+        "ep_valence_s",
+        "ep_valence_sc",
+        "ep_arousal_s",
+        "ep_arousal_sc",
+        "rp_s",
+        "rp_sc",
+        "epe_valence_s",
+        "epe_valence_sc",
+        "epe_arousal_s",
+        "epe_arousal_sc",
+        "rpe_s",
+        "rpe_sc",
+        "abs_epe_valence_s",
+        "abs_epe_arousal_s",
+        "abs_rpe_s",
+        "abs_rpe_sc",
+        "abs_epe_valence_sc",
+        "abs_epe_arousal_sc",
+        "offer_quad_sc",
+        "is_good",
+        "is_bad",
+        "is_neutral"
+      ],
+      "sub_col": "sub",
+      "n_subs": 41
+    },
+    "epe_2025/data/clean/df_FRN_N2_offer.csv": {
+      "repo": "epe_2025",
+      "path": "data/clean/df_FRN_N2_offer.csv",
+      "bytes": 245958,
+      "sha256": "96567c3927505281abcf015c517c83dda4a2d7a0fc6e6830cd2b0f195cc8fce5",
+      "rows": 7380,
+      "cols": [
+        "FRN_N2_offer",
+        "FRN_N2_offer_s"
+      ]
+    },
+    "epe_2025/data/clean/df_P2_base.csv": {
+      "repo": "epe_2025",
+      "path": "data/clean/df_P2_base.csv",
+      "bytes": 248177,
+      "sha256": "92b61a7f6cd265b0e5c95cc36cbd34f6642073a693b1a81b2fba7310524bb3d6",
+      "rows": 7380,
+      "cols": [
+        "P2_base_offer",
+        "P2_base_offer_s"
+      ]
+    },
+    "epe_2025/data/clean/df_P2_offer.csv": {
+      "repo": "epe_2025",
+      "path": "data/clean/df_P2_offer.csv",
+      "bytes": 243900,
+      "sha256": "091d637c752bed4ef8b055b6ba6028b21ee08bedcfba62075362e89c750a8917",
+      "rows": 7380,
+      "cols": [
+        "P2_offer",
+        "P2_offer_s"
+      ]
+    },
+    "epe_2025/data/clean/df_P3a_base.csv": {
+      "repo": "epe_2025",
+      "path": "data/clean/df_P3a_base.csv",
+      "bytes": 248179,
+      "sha256": "811f4c6f08c36c004a49db0498b47ada23f4fefa2ee0b6f5684eda166f15b36c",
+      "rows": 7380,
+      "cols": [
+        "P3a_base_offer",
+        "P3a_base_offer_s"
+      ]
+    },
+    "epe_2025/data/clean/df_P3a_offer.csv": {
+      "repo": "epe_2025",
+      "path": "data/clean/df_P3a_offer.csv",
+      "bytes": 245509,
+      "sha256": "789dddacebe940cb9f98dc2c7566fdc2097f8c86d9ff97b8e71043ce96072808",
+      "rows": 7380,
+      "cols": [
+        "P3a_offer",
+        "P3a_offer_s"
+      ]
+    },
+    "epe_2025/data/clean/df_P3b_base.csv": {
+      "repo": "epe_2025",
+      "path": "data/clean/df_P3b_base.csv",
+      "bytes": 246693,
+      "sha256": "2acc7fcbab6074f4805a52a121a857ab3e0d23a9ec7e89c55e9106258a097413",
+      "rows": 7380,
+      "cols": [
+        "P3b_base_offer",
+        "P3b_base_offer_s"
+      ]
+    },
+    "epe_2025/data/clean/df_P3b_offer.csv": {
+      "repo": "epe_2025",
+      "path": "data/clean/df_P3b_offer.csv",
+      "bytes": 243104,
+      "sha256": "bdcce68dec42e2aa4e9c16bfc59f7647abf650beaa64ddf3ec842ab2e83413cc",
+      "rows": 7380,
+      "cols": [
+        "P3b_offer",
+        "P3b_offer_s"
+      ]
+    }
+  }
+}

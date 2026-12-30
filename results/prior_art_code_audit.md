@@ -1,0 +1,416 @@
+# Code-Level Prior-Art Audit: Heffner et al. (2021) & Heffner et al. (2025)
+
+## epe_2021_ms (`epe_ms_analyses.Rmd`, 980 lines)
+
+- Total headings: 107, Total model calls: 18
+
+  - keyword `Edwards`: 0
+  - keyword `response surface`: 0
+  - keyword `RSA`: 0
+  - keyword `sufficien`: 0
+  - keyword `LOPO`: 0
+  - keyword `cross-valid`: 0
+  - keyword `kfold`: 0
+  - keyword `EP_X1`: 8
+  - keyword `ep_valence`: 0
+  - keyword `feedback_X1`: 9
+  - keyword `exp_valence`: 0
+  - keyword `gam(`: 0
+  - keyword `bam(`: 0
+  - keyword `linearHypothesis`: 0
+  - keyword `car::`: 1
+  - keyword `anova(`: 3
+
+### Relevant headings
+- L11: # EPE Manuscript Analysis
+- L15: ## Setup
+- L32: # Knitr options
+- L35: # Load study 3 dynamic or not (large dataset)
+- L38: # Libraries
+- L58: ## Data
+- L63: # Specify relative paths
+- L69: # study 1 data
+- L73: # study 2 data
+- L78: # study 3 static data
+- L82: # study 3 dynamic data
+- L94: # study 4 data
+- L99: ## Exclusion Criteria
+- L119: # Report exclusions
+- L128: ## Transfer information to both emotion classificaiton and UG dataframes
+- L129: # Transfer
+- L146: ## study 3 dynamic (optional)
+- L154: ## Standardize variables for UG
+- L190: # Experiment 1
+- L192: ## Fig. 1: Emotion Classification Task
+- L195: # Reorder emotion list
+- L215: # Add all raw data points very transparent
+- L229: ## Table 1: Experiment 1: Valence prediction errors predict decisions to punish better than reward prediction errors
+- L232: ## Table 1
+- L248: ## likelihood ratio test comparing RPE alone to RPE + VPE
+- L259: ## likelihood ratio test comparing RPE + VPE to RPE + VPE + APE
+- L262: ## rmcorr (intra-level correlation reported in footnote)
+- L265: ## vif (variance inflation factor reported in footnote)
+- L268: ## beta comparison test
+- L275: ## Subjective RPE analysis
+- L279: ## Secondary model analysis
+- L282: ## Table 1
+- L290: ## likelihood ratio test (interactive vs additive)
+- L299: ## Follow-up analyses (see Supplement analysis as well)
+- L302: ## GAMM
+- L311: ## Controlling for expectations
+- L321: ## Experience only
+- L330: ## beta comparison test
+- L340: # Experiment 2 brief analysis (see Supplement)
+- L351: ## beta comparison test
+- L358: # Figure 2
+- L360: ## Figure 2A
+- L363: ## Table 1
+- L371: ## Figure 2A
+- L389: # Valence PE
+- L392: # Arousal PE
+- L395: # Reward PE
+- L412: ## Fig. 2B - Reverse vs Comp
+- L415: ## Fig. 2b
+- L431: ## Figure 2B
+- L449: # Valence PE
+- L452: # Arousal PE
+- L455: # Reward PE
+- L472: ## beta comparison
+- L479: ## Fig. 2C - Accept vs Punish
+- L482: ## Fig. 2C
+- L497: ## Figure 2C
+- L515: # Valence PE
+- L518: # Arousal PE
+- L521: # Reward PE
+- L538: ## beta comparison
+- L545: ## Experiment 3 Subjective RPE Model (see `epe_model.Rmd` in oscar folder)
+- L547: # Figure 3 (see Supplement for statistics and visualization)
+- L549: # Table 2
+- L571: # Experiment 4: Intext analyses
+- L574: ## Not at risk
+- L584: ## beta comparison
+- L590: ## At risk
+- L600: ## beta comparison
+- L607: # Table 3
+- L631: # Figure 4
+- L633: ## Figure 4a
+- L636: ## Healthy
+- L662: # Valence PE
+- L665: # Arousal PE
+- L668: # Reward PE
+- L685: ## Depress
+- L711: # Valence PE
+- L714: # Arousal PE
+- L717: # Reward PE
+- ... (27 more headings)
+
+### ALL model calls involving expectations / actuals / PEs / GAMs / ERPs
+- L235: `table1 <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = table1_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L249: `table1b <- glmer(choice ~ RPE_scale + (1 + RPE_scale|sub), data = table1_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L253: `table1c <- glmer(choice ~ RPE_scale + EPE_X1_scale + (1 + EPE_X1_scale + RPE_scale|sub), data = table1_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L285: `table1 <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = table1_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L291: `table1d <- glmer(choice ~ RPE_scale*EPE_X1_scale*EPE_Y1_scale + (1 + EPE_X1_scale + RPE_scale + EPE_Y1_scale|sub), data = table1_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L314: `tableS5 <- glmer(choice ~ EP_X1_scale + EP_Y1_scale + RP_scale + EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale | sub), data = tableS5_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L324: `tableS6 <- glmer(choice ~ feedback_X1_scale + feedback_Y1_scale + reward_norm + (1 + reward_norm|sub), data = tableS6_data, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L345: `exp2_table <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = exp2_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L366: `table1 <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = table1_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L424: `fig2b_model <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + RPE_scale|sub), data = fig2b_data, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L491: `fig2c_model <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + RPE_scale|sub), data = fig2c_data, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L556: `table2 <- glmer(choice ~ unfairness_norm*cesDepress_binary + (1 + unfairness_norm|sub), data = table2_data, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L577: `e4_healthy_model <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = e4_healthy, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L593: `e4_depress_model <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = e4_depress, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L614: `table3 <- glmer(choice ~ EPE_X1_scale*cesDepress_binary + EPE_Y1_scale*cesDepress_binary + RPE_scale*cesDepress_binary + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = table3_data, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L640: `tableS11 <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = tableS11_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L689: `tableS12 <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = tableS12_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L742: `fig4b_model <- glmer(choice ~ EPE_X1_scale*depression_binary + EPE_Y1_scale*depression_binary + RPE_scale*depression_binary + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = fig4b_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+
+## epe_2021_supp (`epe_supp_analyses.Rmd`, 2953 lines)
+
+- Total headings: 234, Total model calls: 37
+
+  - keyword `Edwards`: 0
+  - keyword `response surface`: 0
+  - keyword `RSA`: 0
+  - keyword `sufficien`: 0
+  - keyword `LOPO`: 0
+  - keyword `cross-valid`: 0
+  - keyword `kfold`: 0
+  - keyword `EP_X1`: 23
+  - keyword `ep_valence`: 0
+  - keyword `feedback_X1`: 13
+  - keyword `exp_valence`: 0
+  - keyword `gam(`: 0
+  - keyword `bam(`: 0
+  - keyword `linearHypothesis`: 0
+  - keyword `car::`: 1
+  - keyword `anova(`: 12
+
+### Relevant headings
+- L11: # EPE Supplement Analysis
+- L14: ## Setup
+- L30: # Knitr options
+- L33: # Load study 3 dynamic or not (large dataset, takes awhile)
+- L36: # Libraries
+- L59: ## Data
+- L64: # Specify relative paths
+- L70: # study 1 data
+- L74: # study 2 data
+- L79: # study 3 static data
+- L83: # study 3 dynamic data
+- L95: # study 4 data
+- L100: ## Exclusion Criteria
+- L119: # Report exclusions
+- L128: ## Transfer information to both emotion classificaiton and UG dataframes
+- L129: # Transfer
+- L146: ## study 3 dynamic (optional)
+- L154: ## Standardize variables for UG
+- L203: # Experiment 1: All Analyses
+- L205: ## E1: Emotion Classification Task
+- L207: ### Fig. S1: Emotion Classification Task
+- L210: # Reorder emotion list
+- L213: # Fig S1 A
+- L227: # Fig S1 B
+- L245: # Add all raw data points very transparent
+- L256: # Fig S1 Combined
+- L262: ### Fig. S2: Example participant's circumplex and emotion range
+- L265: #### Circumplex fit radius
+- L266: # Function requires only 1 subject's emotion classification data
+- L269: # Define center for subject using neutral
+- L273: # calculate
+- L280: # Find mean "radius" which we'll use for the circumplex
+- L289: # Fit circumplex and pull out radius per subject
+- L296: #### Fig. S2 Plot
+- L299: # Define center for subject using neutral
+- L303: # calculate
+- L310: # Find mean "radius" which we'll use for the circumplex
+- L330: ## Fig S2b - Individual diff histogram
+- L333: # Test for normal distribution
+- L336: # Histogram
+- L357: # Combine
+- L363: ## E1: Ultimatum Game
+- L365: ### Table S1: Third-parties and responders treat unfairness similarly
+- L372: # Unfairness analysis
+- L388: ### Table S2: Third-parties and responders treat prediction errors similarly
+- L411: ### Fig. S3 and Table S3: Non-parametric regression of prediction errors
+- L414: ## Table S3
+- L417: # Study 1
+- L432: ## Fig. S3
+- L433: # Transformations
+- L453: # Predict
+- L470: # Plot
+- L472: # Valence
+- L475: # Arousal
+- L478: # Reward
+- L490: # Combine
+- L496: ### Table S4: Interactions between prediction errors
+- L499: ## Table S4
+- L518: ## Model Comparison
+- L527: ### Table S5: Expectations and prediction errors independently explain punitive choices
+- L555: ### Table S6: Experienced reward predicts decisions to punish better than experienced valence or arousal
+- L575: ### Expectation and Prediction Error Model Comparisons
+- L580: ## Reward only
+- L587: ## Reward and Valence
+- L594: ## Reward, Valence, and Arousal
+- L605: ### Table S7: Controlling for Expectations in the Interactive Model
+- L610: ## Interactions
+- L617: ## Expectations + Interactions
+- L636: ## E1: Computational Modeling
+- L638: ### Figure S4 and Table S8 - Model Comparison
+- L645: # Load
+- L665: # Exclusion
+- L672: ## Create table
+- L689: ## Figure S4
+- L717: # Annotate
+- L725: ## Significance
+- L758: ## Percentage best fit by m1c vs m1b
+- L770: ### Figure S5 - Parameter Recovery
+- L775: # Recovery
+- L788: # Correlations
+- ... (154 more headings)
+
+### ALL model calls involving expectations / actuals / PEs / GAMs / ERPs
+- L373: `tableS1 <- glmer(choice ~ unfairness_norm*role_num + (1 + unfairness_norm|sub), data = tableS1_data, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L395: `tableS2 <- glmer(choice ~ EPE_X1_scale*role_num + EPE_Y1_scale*role_num + RPE_scale*role_num + (1 +  EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = tableS2_data, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L502: `tableS4 <- glmer(choice ~ EPE_X1_scale*EPE_Y1_scale*RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = tableS4_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L519: `tableS4b <- glmer(choice ~ EPE_X1_scale+EPE_Y1_scale+RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = tableS4_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L532: `tableS5 <- glmer(choice ~ EP_X1_scale + EP_Y1_scale + RP_scale + EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale | sub), data = tableS5_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L560: `tableS6 <- glmer(choice ~ feedback_X1_scale + feedback_Y1_scale + reward_norm + (1 + reward_norm|sub), data = tableS6_data, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L581: `table7a <- glmer(choice ~ RP_scale + RPE_scale + (1 + RPE_scale|sub), data = tableS7_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L588: `table7b <- glmer(choice ~ EP_X1_scale + RP_scale + EPE_X1_scale + RPE_scale + (1 + RPE_scale|sub), data = tableS7_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L595: `table7c <- glmer(choice ~ EP_X1_scale + EP_Y1_scale + RP_scale + EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + RPE_scale|sub), data = tableS7_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L611: `tableS7a <- glmer(choice ~ EPE_X1_scale*EPE_Y1_scale*RPE_scale + (1 + RPE_scale|sub), data = tableS7_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L618: `tableS7b <- glmer(choice ~ EP_X1_scale + EP_Y1_scale + RP_scale + EPE_X1_scale*EPE_Y1_scale*RPE_scale + (1 + RPE_scale|sub), data = tableS7_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L988: `tableS9 <- glmer(choice ~ RPE_scale*block_binary + (1 + RPE_scale|sub), data = tableS9_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L1048: `tableS10 <- glmer(choice ~ RPE_scale*order_binary + (1 + RPE_scale|sub), data = tableS10_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L1087: `tableS11 <- glmer(choice ~ RPE_scale*order + (1 + RPE_scale|sub), data = tableS11_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L1127: `tableS12 <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + RPE_scale|sub), data = tableS12_data, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L1154: `tableS13 <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + RPE_scale|sub), data = tableS13_data, family = binomial, control=glmerControl(optimizer='bobyqa', optCtrl=list(maxfun=2e5)))`
+- L1186: `tableS14a <- glmer(choice_num ~ RP_scale + RPE_scale + (1|sub), data = tableS14_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L1193: `tableS14b <- glmer(choice_num ~ EP_X1_scale + RP_scale + EPE_X1_scale + RPE_scale + (1|sub), data = tableS14_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L1200: `tableS14c <- glmer(choice_num ~ EP_X1_scale + EP_Y1_scale + RP_scale + EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1|sub), data = tableS14_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L1226: `tableS14a <- glmer(choice_num ~ EPE_X1_scale*EPE_Y1_scale*RPE_scale + (1 + RPE_scale|sub), data = tableS14_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L1233: `tableS14c <- glmer(choice_num ~ EPE_X1_scale+EPE_Y1_scale+RPE_scale + (1 + RPE_scale|sub), data = tableS14_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L1241: `tableS14b <- glmer(choice_num ~ EP_X1_scale + EP_Y1_scale + RP_scale + EPE_X1_scale*EPE_Y1_scale*RPE_scale + (1 + RPE_scale|sub), data = tableS14_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L2282: `tableS17 <- glmer(choice ~ EPE_X1_scale*alexithymia_binary + EPE_Y1_scale*alexithymia_binary + RPE_scale*alexithymia_binary + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = tableS17_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L2373: `tableS18 <- glmer(choice ~ EPE_X1_scale*teps_s + EPE_Y1_scale*teps_s + RPE_scale*teps_s + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = tableS18_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L2453: `bis_model <- glmer(choice ~ EPE_X1_scale*bis_s + EPE_Y1_scale*bis_s + RPE_scale*bis_s + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = bis_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L2464: `aes_model <- glmer(choice ~ EPE_X1_scale*aes_s + EPE_Y1_scale*aes_s + RPE_scale*aes_s + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = aes_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L2475: `shaps_model <- glmer(choice ~ EPE_X1_scale*shaps_s + EPE_Y1_scale*shaps_s + RPE_scale*shaps_s + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = shaps_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L2489: `tableS19 <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = tableS19_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L2506: `tableS20 <- glmer(choice ~ EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + EPE_X1_scale + EPE_Y1_scale + RPE_scale|sub), data = tableS20_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L2534: `tableS21 <- glmer(choice ~ feedback_X1_scale*cesDepress_binary + feedback_Y1_scale*cesDepress_binary + reward_norm*cesDepress_binary + (1 + feedback_X1_scale + feedback_Y1_scale + reward_norm|sub), data = tableS21_data, family = binomial, control = glmerControl(optimizer = "bobyqa"))`
+- L2557: `table_a <- glmer(choice ~ RP_scale + RPE_scale + (1 + RPE_scale|sub), data = table_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L2564: `table_b <- glmer(choice ~ EP_X1_scale + RP_scale + EPE_X1_scale + RPE_scale + (1 + RPE_scale|sub), data = table_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L2571: `table_c <- glmer(choice ~ EP_X1_scale + EP_Y1_scale + RP_scale + EPE_X1_scale + EPE_Y1_scale + RPE_scale + (1 + RPE_scale|sub), data = table_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L2581: `table_d <- glmer(choice ~ EPE_X1_scale*EPE_Y1_scale*RPE_scale + (1 + RPE_scale|sub), data = table_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L2588: `table_e <- glmer(choice ~ EPE_X1_scale+EPE_Y1_scale+RPE_scale + (1 + RPE_scale|sub), data = table_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L2603: `tableS22a <- glmer(choice ~ EPE_X1_scale*EPE_Y1_scale*RPE_scale + (1 + RPE_scale|sub), data = tableS22_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+- L2610: `tableS22b <- glmer(choice ~ EP_X1_scale + EP_Y1_scale + RP_scale + EPE_X1_scale*EPE_Y1_scale*RPE_scale + (1 + RPE_scale|sub), data = tableS22_data, family=binomial(link="logit"), control=glmerControl(optimizer="bobyqa", optCtrl=list(maxfun=2e5)))`
+
+## epe_2025_ms (`eeg_epe_ms.Rmd`, 1205 lines)
+
+- Total headings: 81, Total model calls: 42
+
+  - keyword `Edwards`: 0
+  - keyword `response surface`: 0
+  - keyword `RSA`: 0
+  - keyword `sufficien`: 0
+  - keyword `LOPO`: 0
+  - keyword `cross-valid`: 0
+  - keyword `kfold`: 0
+  - keyword `EP_X1`: 0
+  - keyword `ep_valence`: 17
+  - keyword `feedback_X1`: 0
+  - keyword `exp_valence`: 14
+  - keyword `gam(`: 0
+  - keyword `bam(`: 0
+  - keyword `linearHypothesis`: 0
+  - keyword `car::`: 0
+  - keyword `anova(`: 0
+
+### Relevant headings
+- L8: # Setup
+- L27: # Libraries
+- L45: # Relative paths
+- L50: # Load data
+- L52: ## Load behavioral
+- L55: ## Load ERP components
+- L64: # Aesthetics
+- L69: # Figures
+- L71: ## Figure 2A - Valence and reward PEs predict choice differently across rounds
+- L82: ## Marginal effect of PEs predicting choice (all rounds)
+- L97: ## Repeated measures correlation
+- L116: # Save table
+- L126: ## Additional Stats
+- L127: # TrialLocal - 1 for beta coefficients
+- L143: # TrialLocal - 5 for beta coefficients
+- L183: # Valence PE
+- L195: # Arousal PE
+- L207: # Reward PE
+- L224: ## Figure 3A - Regression models of each ERP
+- L254: ## Conditional models ##
+- L256: ## FRN
+- L266: ### FRN Unconditional
+- L292: ## P3a
+- L301: ### P3a unconditional
+- L328: ## P3b
+- L346: ### P3b unconditional
+- L364: # Beta comparison
+- L377: # Define a function to extract coefficient info from each model
+- L380: # Extract info from model
+- L383: # Create a data frame for the extracted info
+- L409: # White space
+- L414: # Plot
+- L426: # Add
+- L454: ## Stats
+- L455: # TrialLocal - 1 for beta coefficients
+- L467: # TrialLocal - 5 for beta coefficients
+- L506: ## Plot
+- L507: # P3b
+- L519: # P3a
+- L531: # FRN
+- L550: # Signed and absolute PEs
+- L552: ## FRN
+- L562: ## P3a
+- L572: ## P3b
+- L583: ## Figure 4 - Learning in the Ultimatum Game
+- L624: ## Stats for round 1 - 2 updating
+- L647: # T test
+- L650: # Cohen's D
+- L653: # Combine results
+- L671: ## Stats for rounds 2 - 5 update (expectations)
+- L672: # (cycle through and replace terms as needed to fill out table)
+- L674: ## Unfair partner valence updating
+- L688: ## Unfair partner arousal updating
+- L702: ## Unfair partner reward updating
+- L717: ## Neutral partner valence updating
+- L731: ## Neutral partner arousal updating
+- L746: ## Neutral partner reward updating
+- L761: ## Fair partner valence updating
+- L776: ## Fair partner arousal updating
+- L791: ## Fair partner reward updating
+- L840: ## Stats for round 1 - 5 experience changing
+- L842: ## Valence Unfair Experience
+- L854: ## Arousal Unfair Experience
+- L866: ## Valence Neutral Experience
+- L878: ## Arousal Neutral Experience
+- L891: ## Valence Fair Experience
+- L904: ## Arousal Fair Experience
+- L949: # Figure 4c stats
+- L958: ## Round t-tests
+- L1011: ## Figure 4d - Reward
+- L1028: # Function adds n 0s to end of label for balancing spacing across graphs
+- L1035: # Function adds n 0s to end of label for balancing spacing across graphs
+- L1055: ## Figure 4e - Valence
+- L1085: ## Figure 4f - Arousal
+- L1123: ## Reward vs valence Fair
+- L1136: ## Reward vs valence Neutral
+- L1149: ## Reward vs valence Unfair
+- L1161: # Experience
+- L1168: ## Reward vs valence Fair
+- L1181: ## Reward vs valence Neutral
+- ... (1 more headings)
+
+### ALL model calls involving expectations / actuals / PEs / GAMs / ERPs
+- L83: `fig2a_model1 <- glmer( formula = choice_num ~ epe_valence_s + epe_arousal_s + rpe_s + (1 + epe_valence_s + epe_arousal_s + rpe_s | sub), data = fig2a_data, family = binomial(link = "logit"), control = glmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L107: `fig2a_model2 <- glmer(choice_num ~ epe_valence_s * trialLocal + epe_arousal_s * trialLocal + rpe_s * trialLocal + (1 + epe_valence_s + epe_arousal_s + rpe_s| sub), data = fig2a_data, family = binomial(link = "logit"), control = glmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L128: `fig2a_model3 <- glmer(choice_num ~ epe_valence_s * trialLocal + epe_arousal_s * trialLocal + rpe_s * trialLocal + (1 + epe_valence_s + epe_arousal_s + rpe_s| sub), data = fig2a_data %>% mutate(trialLocal = trialLocal - 1), family = binomial(link = "logit"), control = glmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L144: `fig2a_model4 <- glmer(choice_num ~ epe_valence_s * trialLocal + epe_arousal_s * trialLocal + rpe_s * trialLocal + (1 + epe_valence_s + epe_arousal_s + rpe_s| sub), data = fig2a_data %>% mutate(trialLocal = trialLocal - 5), family = binomial(link = "logit"), control = glmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L257: `fig3a_model <- lmer(FRN_N2_offer_s ~  abs_rpe_s + abs_epe_valence_s + abs_epe_arousal_s + P2_offer_s + P2_base_offer_s + (1 + abs_epe_arousal_s + P2_offer_s + P2_base_offer_s | sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L267: `fig3a_model1 <- lmer(FRN_N2_offer_s ~  abs_rpe_s + P2_offer_s + P2_base_offer_s + (1 + P2_offer_s + P2_base_offer_s | sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L275: `fig3a_model2 <- lmer(FRN_N2_offer_s ~  abs_epe_valence_s + P2_offer_s + P2_base_offer_s + (1 + P2_offer_s + P2_base_offer_s | sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L283: `fig3a_model3 <- lmer(FRN_N2_offer_s ~  abs_epe_arousal_s + P2_offer_s + P2_base_offer_s + (1 + P2_offer_s + P2_base_offer_s | sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L293: `fig3b_model <- lmer(P3a_offer_s ~  abs_rpe_s + abs_epe_valence_s + abs_epe_arousal_s + P3a_base_offer_s + (1 + abs_rpe_s + abs_epe_arousal_s + P3a_base_offer_s| sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L302: `fig3b_model1 <- lmer(P3a_offer_s ~  abs_rpe_s + P3a_base_offer_s + (1 + P3a_base_offer_s| sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L311: `fig3b_model2 <- lmer(P3a_offer_s ~  abs_epe_valence_s + P3a_base_offer_s + (1 + P3a_base_offer_s| sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L319: `fig3b_model3 <- lmer(P3a_offer_s ~  abs_epe_arousal_s + P3a_base_offer_s + (1 + P3a_base_offer_s| sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L329: `fig3c_model <- lmer(P3b_offer_s ~  abs_rpe_s + abs_epe_valence_s + abs_epe_arousal_s + P3b_base_offer_s + (1 +  abs_rpe_s + P3b_base_offer_s| sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L347: `fig3c_model1 <- lmer(P3b_offer_s ~  abs_rpe_s + P3b_base_offer_s + (1 + P3b_base_offer_s| sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L356: `fig3c_model2 <- lmer(P3b_offer_s ~  abs_epe_valence_s + P3b_base_offer_s + (1 + P3b_base_offer_s| sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L435: `fig2b_model <- glmer(choice_num ~ P3b_offer_s*trialLocal + P3a_offer_s*trialLocal + FRN_N2_offer_s*trialLocal + P2_offer_s*trialLocal + (1 + P3a_offer_s| sub), data = fig3_data, family = binomial(link = "logit"), control = glmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L456: `fig2b_model3 <- glmer(choice_num ~ P3b_offer_s*trialLocal + P3a_offer_s*trialLocal + FRN_N2_offer_s*trialLocal + P2_offer_s*trialLocal + (1 + P3a_offer_s| sub), data = fig3_data %>% mutate(trialLocal = trialLocal - 1), family = binomial(link = "logit"), control = glmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L468: `fig2b_model4 <-  glmer(choice_num ~ P3b_offer_s*trialLocal + P3a_offer_s*trialLocal + FRN_N2_offer_s*trialLocal + P2_offer_s*trialLocal + (1 + P3a_offer_s| sub), data = fig3_data %>% mutate(trialLocal = trialLocal - 5), family = binomial(link = "logit"), control = glmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L553: `frn_model_all <- lmer(FRN_N2_offer_s ~  rpe_s + epe_valence_s + epe_arousal_s + abs_rpe_s + abs_epe_valence_s + abs_epe_arousal_s + P2_base_offer_s + P2_offer_s + (1 + abs_epe_arousal_s + P2_base_offer_s + P2_offer_s| sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L563: `p3a_model_all <- lmer(P3a_offer_s ~  rpe_s + epe_valence_s + epe_arousal_s + abs_rpe_s + abs_epe_valence_s + abs_epe_arousal_s + P3a_base_offer_s + (1 + epe_valence_s + abs_rpe_s + abs_epe_valence_s + abs_epe_arousal_s + P3a_base_offer_s| sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L573: `p3b_model_all <- lmer(P3b_offer_s ~  rpe_s + epe_valence_s + epe_arousal_s + abs_rpe_s + abs_epe_valence_s + abs_epe_arousal_s + P3b_base_offer_s + (1 + abs_rpe_s + P3b_base_offer_s| sub), data = fig3_data, control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5)))`
+- L675: `fig4a_valence_unfair_model <- lmer( ep_valence_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "bad", trialLocal %in% c(2, 3, 4, 5)) %>% mutate(trialLocal = trialLocal - 2), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L689: `fig4a_arousal_unfair_model <- lmer( ep_arousal_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "bad", trialLocal %in% c(2, 3, 4, 5)) %>% mutate(trialLocal = trialLocal - 2), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L703: `fig4a_reward_unfair_model <- lmer( rp_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "bad", trialLocal %in% c(2, 3, 4, 5)) %>% mutate(trialLocal = trialLocal - 2), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L718: `fig4a_valence_neutral_model <- lmer( ep_valence_s ~ trialLocal + (1|sub), data = df_ug %>% filter(partnerType == "neutral", trialLocal %in% c(2, 3, 4, 5)) %>% mutate(trialLocal = trialLocal - 2), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L732: `fig4a_arousal_neutral_model <- lmer( ep_arousal_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "neutral", trialLocal %in% c(2, 3, 4, 5)) %>% mutate(trialLocal = trialLocal - 2), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L747: `fig4a_reward_neutral_model <- lmer( rp_s ~ trialLocal + (1|sub), data = df_ug %>% filter(partnerType == "neutral", trialLocal %in% c(2, 3, 4, 5)) %>% mutate(trialLocal = trialLocal - 2), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L762: `fig4a_valence_fair_model <- lmer( ep_valence_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "good", trialLocal %in% c(2, 3, 4, 5)) %>% mutate(trialLocal = trialLocal - 2), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L777: `fig4a_arousal_fair_model <- lmer( ep_arousal_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "good", trialLocal %in% c(2, 3, 4, 5)) %>% mutate(trialLocal = trialLocal - 2), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L792: `fig4a_reward_fair_model <- lmer( rp_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "good", trialLocal %in% c(2, 3, 4, 5)) %>% mutate(trialLocal = trialLocal - 2), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L843: `fig4b_valence_unfair_model <- lmer( exp_valence_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "bad"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L855: `fig4b_arousal_unfair_model <- lmer( exp_arousal_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "bad"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L867: `fig4b_valence_neutral_model <- lmer( exp_valence_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "neutral"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L879: `fig4b_arousal_neutral_model <- lmer( exp_arousal_s ~ trialLocal + (1|sub), data = df_ug %>% filter(partnerType == "neutral"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L892: `fig4b_valence_fair_model <- lmer( exp_valence_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "good"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L905: `fig4b_arousal_fair_model <- lmer( exp_arousal_s ~ trialLocal + (1 + trialLocal|sub), data = df_ug %>% filter(partnerType == "good"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L1124: `fig4a_interaction_model1 <- lmer( value ~ trialLocal*measure + (1 + trialLocal + measure|sub), data = fig4a_interaction_data1 %>% filter(measure %in% c("rp_s", "ep_valence_s"), partnerType == "good"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L1137: `fig4a_interaction_model2 <- lmer( value ~ trialLocal*measure + (1 + measure|sub), data = fig4a_interaction_data1 %>% filter(measure %in% c("rp_s", "ep_valence_s"), partnerType == "neutral"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L1150: `fig4a_interaction_model3 <- lmer( value ~ trialLocal*measure + (1 + measure|sub), data = fig4a_interaction_data1 %>% filter(measure %in% c("rp_s", "ep_valence_s"), partnerType == "bad"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L1169: `fig4b_interaction_model1 <- lmer( value ~ trialLocal*measure + (1|sub), data = fig4b_interaction_data2 %>% filter(measure %in% c("offer_s", "exp_valence_s"), partnerType == "good"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L1182: `fig4b_interaction_model2 <- lmer( value ~ trialLocal*measure + (1|sub), data = fig4b_interaction_data2 %>% filter(measure %in% c("offer_s", "exp_valence_s"), partnerType == "neutral"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
+- L1195: `fig4b_interaction_model3 <- lmer( value ~ trialLocal*measure + (1|sub), data = fig4b_interaction_data2 %>% filter(measure %in% c("offer_s", "exp_valence_s"), partnerType == "bad"), control = lmerControl( optimizer = "bobyqa", optCtrl = list(maxfun = 2e5) ) )`
